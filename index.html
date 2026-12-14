@@ -1,1 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FLOWSTATE</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0b1020;color:#e8ecf4;font:500 14px 'Segoe UI',system-ui,sans-serif;overflow:hidden;user-select:none}
+canvas{display:block}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(10,14,28,.8);backdrop-filter:blur(6px);transition:opacity .35s;z-index:5}
+.hide{opacity:0;pointer-events:none}
+h1{font-size:72px;letter-spacing:16px;font-weight:800;margin-left:16px}h1 b{color:#d9803f}h2{letter-spacing:6px}
+button{font:inherit;color:#fff;background:#1c2a47;border:1px solid #3a4d78;padding:10px 22px;border-radius:6px;cursor:pointer;transition:.15s}
+button:hover,button.sel{border-color:#d9803f;background:#2c3a5c}
+button.go{background:#d9803f;border-color:#d9803f;font-weight:700;letter-spacing:3px;padding:12px 44px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}small{opacity:.7}
+#set{display:none;grid-template-columns:auto 160px;gap:8px 16px;align-items:center}
+#keys{opacity:.75;font-size:12px;text-align:center;line-height:1.8;max-width:640px}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2;transition:opacity .3s}
+#t{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px #000a}
+#cp,#split{position:absolute;top:20px;right:24px;text-align:right;text-shadow:0 1px 6px #000}
+#split{top:46px;color:#7fe0ff;opacity:0;transition:opacity .4s}
+#prog{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:260px;height:4px;background:#fff3;border-radius:2px}
+#prog i,#mb i{display:block;height:100%;background:#d9803f;border-radius:2px;width:0}
+#bl{position:absolute;left:28px;bottom:28px;width:230px;text-shadow:0 2px 8px #000}
+#sp{font-size:34px;font-weight:700}#mb{height:6px;background:#fff3;border-radius:3px;margin:6px 0}
+#pop{position:absolute;left:50%;top:62%;transform:translateX(-50%);font-weight:700;letter-spacing:3px;font-size:18px;color:#ffb36b;opacity:0;text-shadow:0 2px 8px #000}
+#pop.on{animation:pop .9s ease-out}@keyframes pop{0%{opacity:1;transform:translate(-50%,8px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-14px)}}
+#cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:800;text-shadow:0 4px 20px #000}
+#fx{position:absolute;inset:0;background:radial-gradient(circle,transparent 50%,rgba(170,200,255,.3) 100%);opacity:0}
+.big{font-size:54px;font-weight:700;font-variant-numeric:tabular-nums}
+.PLATINUM{color:#9fe3ff}.GOLD{color:#f2c14e}.SILVER{color:#c9d1dc}.BRONZE{color:#c98a5a}
+</style></head><body>
+<div id="hud" class="hide"><div id="t">0:00.00</div><div id="cp"></div><div id="split"></div><div id="prog"><i id="pi"></i></div>
+<div id="bl"><div id="sp">0</div><div id="mb"><i id="mi"></i></div><div id="rate"></div><div id="sc"></div></div>
+<div id="pop"></div><div id="cd"></div><div id="fx"></div></div>
+<div id="menu" class="ov"><h1>FLOW<b>STATE</b></h1><div id="courses" class="row"></div>
+<div class="row"><button id="play" class="go">PLAY</button><button id="sb">SETTINGS</button></div><div id="set"></div>
+<div id="keys">W A S D move · Mouse look · Shift sprint · Space jump, climb ledges, wall-jump · Ctrl or C slide · R restart · Esc pause<br>Jump toward a tall wall and hold W to wall-run. Run into low obstacles to vault. Slide under low barriers.</div></div>
+<div id="pause" class="ov hide"><h2>PAUSED</h2><div class="row"><button id="resume" class="go">RESUME</button><button id="pr">RESTART</button><button id="pm">MENU</button></div></div>
+<div id="res" class="ov hide"><h2>RUN COMPLETE</h2><div id="rt" class="big"></div><div id="rm" class="big"></div><div id="rb"></div><div id="rs"></div><div class="row"><button id="rr" class="go">RESTART</button><button id="rmn">MENU</button></div></div>
+<script type="module" src="/src/main.js"></script></body></html>
 
