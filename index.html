@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FLOWSTATE</title>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
 *{box-sizing:border-box;margin:0}
 body{background:#0b1020;color:#e8ecf4;font:500 14px 'Segoe UI',system-ui,sans-serif;overflow:hidden;user-select:none}
 canvas{display:block}
 .ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(10,14,28,.8);backdrop-filter:blur(6px);transition:opacity .35s;z-index:5}
-.hide{opacity:0;pointer-events:none}
+.hide{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 h1{font-size:72px;letter-spacing:16px;font-weight:800;margin-left:16px}h1 b{color:#d9803f}h2{letter-spacing:6px}
 button{font:inherit;color:#fff;background:#1c2a47;border:1px solid #3a4d78;padding:10px 22px;border-radius:6px;cursor:pointer;transition:.15s}
 button:hover,button.sel{border-color:#d9803f;background:#2c3a5c}
@@ -25,15 +25,16 @@ button.go{background:#d9803f;border-color:#d9803f;font-weight:700;letter-spacing
 #pop.on{animation:pop .9s ease-out}@keyframes pop{0%{opacity:1;transform:translate(-50%,8px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-14px)}}
 #cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:800;text-shadow:0 4px 20px #000}
 #fx{position:absolute;inset:0;background:radial-gradient(circle,transparent 50%,rgba(170,200,255,.3) 100%);opacity:0}
+#tr{position:absolute;left:0;top:0;opacity:0}#tr i{position:absolute;border:3px solid #fff;border-radius:50%;transform:translate(-50%,-50%)}#r2{opacity:.7}#rl{position:absolute;transform:translate(-50%,70px);font-size:13px;letter-spacing:4px;text-shadow:0 2px 6px #000}#hp{height:6px;background:#fff3;border-radius:3px;margin:6px 0}#hpi{display:block;height:100%;width:100%;background:#e0303a;border-radius:3px}#hold{position:absolute;top:24%;width:100%;text-align:center;font-weight:700;letter-spacing:4px;color:#ff6a6a;text-shadow:0 2px 8px #000}#hit{position:absolute;inset:0;background:radial-gradient(circle,transparent 40%,rgba(230,20,30,.55));opacity:0;transition:opacity .15s}
 .big{font-size:54px;font-weight:700;font-variant-numeric:tabular-nums}
 .PLATINUM{color:#9fe3ff}.GOLD{color:#f2c14e}.SILVER{color:#c9d1dc}.BRONZE{color:#c98a5a}
 </style></head><body>
 <div id="hud" class="hide"><div id="t">0:00.00</div><div id="cp"></div><div id="split"></div><div id="prog"><i id="pi"></i></div>
-<div id="bl"><div id="sp">0</div><div id="mb"><i id="mi"></i></div><div id="rate"></div><div id="sc"></div></div>
-<div id="pop"></div><div id="cd"></div><div id="fx"></div></div>
-<div id="menu" class="ov"><h1>FLOW<b>STATE</b></h1><div id="courses" class="row"></div>
+<div id="bl"><div id="sp">0</div><div id="mb"><i id="mi"></i></div><div id="hp"><i id="hpi"></i></div><div id="rate"></div><div id="sc"></div></div>
+<div id="pop"></div><div id="tr"><i id="r1"></i><i id="r2"></i><b id="rl"></b></div><div id="hold"></div><div id="hit"></div><div id="cd"></div><div id="fx"></div></div>
+<div id="menu" class="ov"><h1>FLOW<b>STATE</b></h1><div id="courses" class="row"></div><div class="row" style="align-items:center"><label>Custom run length: <b id="lv">14</b> sections</label><input id="len" type="range" min="5" max="60" value="14"></div>
 <div class="row"><button id="play" class="go">PLAY</button><button id="sb">SETTINGS</button></div><div id="set"></div>
-<div id="keys">W A S D move · Mouse look · Shift sprint · Space jump, climb ledges, wall-jump · Ctrl or C slide · R restart · Esc pause<br>Jump toward a tall wall and hold W to wall-run. Run into low obstacles to vault. Slide under low barriers.</div></div>
+<div id="keys">W A S D move · Mouse look · Shift sprint · Space jump, climb ledges, wall-jump · Ctrl or C slide · R restart · Esc pause<br>Jump toward a tall wall and hold W to wall-run. Run into low obstacles to vault. Slide under low barriers.<br>Trapeze bars: press Space, E or click when the ring closes to grab, then again when the release ring closes.<br>Red enemies: G punch, H kick. They grab and hold you until you beat them, and arenas stay locked until cleared.</div></div>
 <div id="pause" class="ov hide"><h2>PAUSED</h2><div class="row"><button id="resume" class="go">RESUME</button><button id="pr">RESTART</button><button id="pm">MENU</button></div></div>
 <div id="res" class="ov hide"><h2>RUN COMPLETE</h2><div id="rt" class="big"></div><div id="rm" class="big"></div><div id="rb"></div><div id="rs"></div><div class="row"><button id="rr" class="go">RESTART</button><button id="rmn">MENU</button></div></div>
 <script type="module" src="./src/main.js"></script></body></html>
