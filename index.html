@@ -37,4 +37,11 @@ button.go{background:#d9803f;border-color:#d9803f;font-weight:700;letter-spacing
 <div id="keys">W A S D move · Mouse look · Shift sprint · Space jump, climb ledges, wall-jump · Ctrl or C slide · R restart · Esc pause<br>Jump toward a tall wall and hold W to wall-run. Run into low obstacles to vault. Slide under low barriers.<br>Trapeze bars: press Space, E or click when the ring closes to grab, then again when the release ring closes.<br>Red enemies: G punch, H kick. They grab and hold you until you beat them, and arenas stay locked until cleared.</div></div>
 <div id="pause" class="ov hide"><h2>PAUSED</h2><div class="row"><button id="resume" class="go">RESUME</button><button id="pr">RESTART</button><button id="pm">MENU</button></div></div>
 <div id="res" class="ov hide"><h2>RUN COMPLETE</h2><div id="rt" class="big"></div><div id="rm" class="big"></div><div id="rb"></div><div id="rs"></div><div class="row"><button id="rr" class="go">RESTART</button><button id="rmn">MENU</button></div></div>
-<script type="module" src="./src/main.js"></script></body></html>
+<div id="err" style="display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#7a1020;color:#fff;padding:10px;border-radius:6px;font:12px monospace;white-space:pre-wrap;user-select:text"></div>
+<div id="ver" style="position:fixed;right:8px;top:6px;z-index:9;font:11px monospace;opacity:.5">v3</div>
+<script>
+function showErr(m){var e=document.getElementById('err');e.style.display='block';e.textContent+=m+'\n'}
+addEventListener('error',function(ev){showErr('Error: '+(ev.message||'could not load '+(ev.target&&ev.target.src)))},true);
+addEventListener('unhandledrejection',function(ev){showErr('Error: '+(ev.reason&&ev.reason.message||ev.reason))});
+</script>
+<script type="module">import('./game.js').catch(function(e){showErr('Could not start the game: '+e.message+'\nMake sure game.js is in the same folder as index.html.')})</script></body></html>
