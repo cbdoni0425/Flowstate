@@ -78,4 +78,4 @@ const defs=[['sens','Mouse sensitivity',.2,3,.05],['fov','Field of view',70,110,
 function apply(){sfx.setVol(S.vol);sun.castShadow=S.shadows;sv()}
 for(const[k,n,a,b,s]of defs){const l=document.createElement('label'),i=document.createElement('input');l.textContent=n;Object.assign(i,{type:'range',min:a,max:b,step:s,value:S[k]});i.oninput=()=>{S[k]=+i.value;apply()};$('set').append(l,i)}
 for(const[k,n]of tg){const l=document.createElement('label'),i=document.createElement('input');l.textContent=n;i.type='checkbox';i.checked=S[k];i.onchange=()=>{S[k]=i.checked;apply()};$('set').append(l,i)}
-$('len').oninput=e=>{$('lv').textContent=e.target.value};$('len').onchange=e=>{N=+e.target.value;if(ci===3){load(3);menu()}};load(0);menu();apply();requestAnimationFrame(frame);
+$('len').oninput=e=>{$('lv').textContent=e.target.value};$('len').onchange=e=>{N=+e.target.value;if(ci===3){load(3);menu()}};load(0);menu();apply();requestAnimationFrame(frame);window.FS_OK=1;
