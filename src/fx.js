@@ -1,3 +1,4 @@
+//v3
 import * as THREE from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -16,9 +17,9 @@ c+=(fract(sin(dot(v+t,vec2(12.9898,78.233)))*43758.5453)-.5)*.02;gl_FragColor=ve
 function glow(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);
  r.addColorStop(0,'#fff');r.addColorStop(.15,'rgba(255,255,255,.8)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
 export function initFX(R,scene,cam,sun,hemi){
- scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
- const comp=new EffectComposer(R),bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.6,.55,.9),fp=new ShaderPass(FXS);
- comp.addPass(new RenderPass(scene,cam));comp.addPass(bloom);comp.addPass(fp);comp.addPass(new OutputPass());
+ try{scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture}catch(e){console.warn("env off",e)}
+ let comp=null,bloom={},fp={uniforms:{k:{value:0},t:{value:0}}};
+ try{comp=new EffectComposer(R);bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.6,.55,.9);fp=new ShaderPass(FXS);comp.addPass(new RenderPass(scene,cam));comp.addPass(bloom);comp.addPass(fp);comp.addPass(new OutputPass())}catch(e){console.warn("post fx off",e);comp=null}
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glow(),blending:THREE.AdditiveBlending,depthWrite:false,fog:false,transparent:true}));sp.scale.setScalar(110);scene.add(sp);
  const N=350,P=new Float32Array(N*3).map(()=>(Math.random()-.5)*40),dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(P,3));
  const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffe6c0,size:.1,transparent:true,opacity:.45,depthWrite:false,fog:false}));dust.frustumCulled=false;scene.add(dust);
@@ -31,6 +32,6 @@ export function initFX(R,scene,cam,sun,hemi){
   render(dt,v,on){const c=cam.position;
    for(let i=0;i<N;i++)for(let a=0;a<3;a++){const j=i*3+a,q=a===0?c.x:a===1?c.y:c.z,d=P[j]-q;P[j]=q+d-Math.round(d/40)*40}
    dg.attributes.position.needsUpdate=true;sp.position.copy(c).addScaledVector(SD,450);
-   fp.uniforms.k.value=Math.min(1,Math.max(0,(v-8)/8));fp.uniforms.t.value=(fp.uniforms.t.value+dt)%50;on?comp.render():R.render(scene,cam)},
-  resize(w,h){comp.setSize(w,h)}}
+   fp.uniforms.k.value=Math.min(1,Math.max(0,(v-8)/8));fp.uniforms.t.value=(fp.uniforms.t.value+dt)%50;if(on&&comp){try{comp.render();return}catch(e){console.warn('post fx failed',e);comp=null}}R.render(scene,cam)},
+  resize(w,h){if(comp)comp.setSize(w,h)}}
 }
