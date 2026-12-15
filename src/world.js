@@ -1,3 +1,4 @@
+//v3
 import * as THREE from 'three';
 const tx=d=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');d(g);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
 const grain=(g,c)=>{g.fillStyle=c;g.fillRect(0,0,256,256);for(let i=0;i<5000;i++){g.fillStyle=Math.random()<.5?'rgba(0,0,0,.08)':'rgba(255,255,255,.05)';g.fillRect(Math.random()*256,Math.random()*256,2,2)}};
