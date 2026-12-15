@@ -1,3 +1,4 @@
+//v3
 import * as THREE from 'three';
 import {swing} from './world.js';
 const R=.4,H=1.8,HS=1,G=24;
