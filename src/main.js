@@ -1,3 +1,4 @@
+//v3
 import * as THREE from 'three';
 import {COURSES,buildWorld} from './world.js';
 import {Player} from './player.js';
@@ -5,7 +6,7 @@ import {Sfx} from './audio.js';
 import {initFX} from './fx.js';
 import {Enemy} from './enemy.js';
 const $=i=>document.getElementById(i),ld=(k,d)=>{try{return{...d,...JSON.parse(localStorage[k])}}catch{return d}};
-const S=ld('fs.set',{sens:1,fov:90,vol:.7,fx:true,blur:true,shadows:true,post:true});let PB=ld('fs.pb',{});
+const S=ld('fs.set',{sens:1,fov:90,vol:.7,fx:true,blur:true,shadows:true,post:!/CrOS/.test(navigator.userAgent)});let PB=ld('fs.pb',{});
 const sv=()=>{localStorage['fs.set']=JSON.stringify(S);localStorage['fs.pb']=JSON.stringify(PB)};
 const fmt=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0');
 let N=14,ci=0,W,st='menu',paused=false,tm=0,cd=0,cdT,last,score=0,combo=0,lastE=-9,mom=0,splits=[],prev=performance.now();
