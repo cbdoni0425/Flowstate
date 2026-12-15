@@ -1,3 +1,4 @@
+//v3
 import * as THREE from 'three';
 const EM=new THREE.MeshStandardMaterial({color:0xe0202a,emissive:0x7a0008,emissiveIntensity:1.3,flatShading:true,roughness:.25,metalness:.1,transparent:true,opacity:.93}),
  ED=new THREE.LineBasicMaterial({color:0xff9a9a}),SH=new THREE.TetrahedronGeometry(.12);
