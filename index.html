@@ -38,10 +38,15 @@ button.go{background:#d9803f;border-color:#d9803f;font-weight:700;letter-spacing
 <div id="pause" class="ov hide"><h2>PAUSED</h2><div class="row"><button id="resume" class="go">RESUME</button><button id="pr">RESTART</button><button id="pm">MENU</button></div></div>
 <div id="res" class="ov hide"><h2>RUN COMPLETE</h2><div id="rt" class="big"></div><div id="rm" class="big"></div><div id="rb"></div><div id="rs"></div><div class="row"><button id="rr" class="go">RESTART</button><button id="rmn">MENU</button></div></div>
 <div id="err" style="display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#7a1020;color:#fff;padding:10px;border-radius:6px;font:12px monospace;white-space:pre-wrap;user-select:text"></div>
-<div id="ver" style="position:fixed;right:8px;top:6px;z-index:9;font:11px monospace;opacity:.5">v3</div>
+<div id="ver" style="position:fixed;right:8px;top:6px;z-index:9;font:11px monospace;opacity:.5">v3.1</div>
 <script>
 function showErr(m){var e=document.getElementById('err');e.style.display='block';e.textContent+=m+'\n'}
 addEventListener('error',function(ev){showErr('Error: '+(ev.message||'could not load '+(ev.target&&ev.target.src)))},true);
 addEventListener('unhandledrejection',function(ev){showErr('Error: '+(ev.reason&&ev.reason.message||ev.reason))});
 </script>
-<script type="module">import('./game.js').catch(function(e){showErr('Could not start the game: '+e.message+'\nMake sure game.js is in the same folder as index.html.')})</script></body></html>
+<script>
+(function(){var all=['main','player','world','fx','enemy','audio'],need={main:1,player:1,world:1,fx:1,enemy:1};
+all.forEach(function(n){fetch('./src/'+n+'.js',{cache:'no-store'}).then(function(r){if(r.status===404){showErr('src/'+n+'.js is MISSING - create it inside the src folder');return}return r.text().then(function(t){if(need[n]&&!/^\s*\/\/v3/.test(t))showErr('src/'+n+'.js looks like an OLD version - replace its contents with the latest one')})},function(){})});
+setTimeout(function(){if(!window.FS_OK&&!document.getElementById('err').textContent)showErr('The game did not start after 5 seconds, but no error was reported. Try Ctrl+Shift+R, and tell me if this stays.')},5000)})();
+</script>
+<script type="module" src="./src/main.js"></script></body></html>
