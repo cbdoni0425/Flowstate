@@ -47,6 +47,6 @@ addEventListener('unhandledrejection',function(ev){showErr('Error: '+(ev.reason&
 <script>
 (function(){var all=['main','player','world','fx','enemy','audio'],need={main:1,player:1,world:1,fx:1,enemy:1};
 all.forEach(function(n){fetch('./src/'+n+'.js',{cache:'no-store'}).then(function(r){if(r.status===404){showErr('src/'+n+'.js is MISSING - create it inside the src folder');return}return r.text().then(function(t){if(need[n]&&!/^\s*\/\/v3/.test(t))showErr('src/'+n+'.js looks like an OLD version - replace its contents with the latest one')})},function(){})});
-setTimeout(function(){if(!window.FS_OK&&!document.getElementById('err').textContent)showErr('The game did not start after 5 seconds, but no error was reported. Try Ctrl+Shift+R, and tell me if this stays.')},5000)})();
+setTimeout(function(){if(!document.querySelector('#courses button')&&!document.getElementById('err').textContent)showErr('The game did not start after 5 seconds, but no error was reported. Try Ctrl+Shift+R, and tell me if this stays.')},5000)})();
 </script>
 <script type="module" src="./src/main.js"></script></body></html>
